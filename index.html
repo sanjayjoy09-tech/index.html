@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neo Onlines — Kerala Recharge & Voucher Store</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0b1020;
+      color: #f8fafc;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      background: #131c36;
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+    .lang-btns button {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+    .lang-btns button.active {
+      background: #38bdf8;
+      color: #0b1020;
+      font-weight: 700;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: #131c36;
+      border: 1px solid #24325c;
+      border-radius: 16px;
+      padding: 18px;
+      transition: transform 0.25s ease;
+    }
+    .card:hover { transform: translateY(-4px); }
+    label { display: block; font-size: 13px; margin-top: 10px; color: #cbd5e1; }
+    input, select {
+      width: 100%;
+      padding: 9px 10px;
+      margin-top: 4px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0b1020;
+      color: #f8fafc;
+    }
+    .plans {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .plan-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .submit-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      background: #22c55e;
+      color: #052e16;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    footer {
+      background: #131c36;
+      padding: 16px 20px;
+      border-radius: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+    }
+    a { color: #38bdf8; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <strong style="font-size: 20px;">Neo Onlines</strong>
+        <div style="font-size: 12px; color: #94a3b8;">Kerala Digital Recharge & Voucher Store</div>
+      </div>
+      <div class="lang-btns">
+        <button id="btn-ml" class="active" onclick="setLang('ml')">മലയാളം</button>
+        <button id="btn-en" onclick="setLang('en')">English</button>
+        <button id="btn-hi" onclick="setLang('hi')">हिंदी</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h3 id="mob-title">Mobile Recharge</h3>
+        <label>Customer Name</label>
+        <input type="text" id="mob-name" placeholder="Name" />
+        <label>Contact Number</label>
+        <input type="tel" id="mob-contact" placeholder="10-digit mobile" />
+        <label>SIM Operator</label>
+        <select id="mob-sim" onchange="renderPlans()">
+          <option value="Jio">Jio</option>
+          <option value="Airtel">Airtel</option>
+          <option value="Vi">Vi</option>
+          <option value="BSNL">BSNL</option>
+        </select>
+        <div class="plans" id="mob-plans"></div>
+        <label>Recharge Number</label>
+        <input type="tel" id="mob-num" placeholder="Number to recharge" />
+        <label>Amount (₹)</label>
+        <input type="number" id="mob-amt" placeholder="Enter or pick plan" />
+        <label>Payment Method</label>
+        <select id="mob-pay">
+          <option value="UPI / Wallet">UPI / Wallet</option>
+          <option value="Bank / GPay">Bank / GPay</option>
+        </select>
+        <button class="submit-btn" onclick="submitOrder('Mobile')">Continue to Order</button>
+      </div>
+
+      <div class="card">
+        <h3>DTH Recharge</h3>
+        <label>Customer Name</label>
+        <input type="text" id="dth-name" placeholder="Name" />
+        <label>Contact Number</label>
+        <input type="tel" id="dth-contact" placeholder="10-digit mobile" />
+        <label>DTH Operator</label>
+        <select id="dth-op">
+          <option value="Tata Play">Tata Play</option>
+          <option value="Airtel Digital TV">Airtel Digital TV</option>
+          <option value="Dish TV">Dish TV</option>
+          <option value="Sun Direct">Sun Direct</option>
+        </select>
+        <label>Subscriber ID / VC Number</label>
+        <input type="text" id="dth-id" placeholder="Subscriber ID" />
+        <label>Amount (₹)</label>
+        <input type="number" id="dth-amt" placeholder="Amount" />
+        <button class="submit-btn" onclick="submitOrder('DTH')">Continue to Order</button>
+      </div>
+
+      <div class="card">
+        <h3>Redeem Code</h3>
+        <label>Customer Name</label>
+        <input type="text" id="red-name" placeholder="Name" />
+        <label>Contact Number</label>
+        <input type="tel" id="red-contact" placeholder="10-digit mobile" />
+        <label>Voucher / Platform</label>
+        <select id="red-plat">
+          <option value="Google Play">Google Play</option>
+          <option value="Gaming Voucher">Gaming Voucher</option>
+          <option value="App Gift Card">App Gift Card</option>
+        </select>
+        <label>Amount (₹)</label>
+        <input type="number" id="red-amt" placeholder="Voucher value" />
+        <button class="submit-btn" onclick="submitOrder('Redeem Code')">Continue to Order</button>
+      </div>
+    </div>
+
+    <footer>
+      <div>
+        <strong>Neo Onlines</strong> — Central Server & Galaxy Recharge Routing Flow
+      </div>
+      <div>
+        <a href="https://whatsapp.com" target="_blank">WhatsApp</a> ·
+        <a href="https://t.me" target="_blank">Telegram</a> ·
+        <a href="https://instagram.com" target="_blank">Instagram</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const simPlans = {
+      Jio: [
+        { label: "₹239 (28d)", amt: 239 },
+        { label: "₹299 (28d)", amt: 299 },
+        { label: "₹399 (28d)", amt: 399 },
+        { label: "₹666 (84d)", amt: 666 }
+      ],
+      Airtel: [
+        { label: "₹265 (28d)", amt: 265 },
+        { label: "₹299 (28d)", amt: 299 },
+        { label: "₹359 (28d)", amt: 359 },
+        { label: "₹719 (84d)", amt: 719 }
+      ],
+      Vi: [
+        { label: "₹249 (28d)", amt: 249 },
+        { label: "₹299 (28d)", amt: 299 },
+        { label: "₹479 (56d)", amt: 479 },
+        { label: "₹719 (84d)", amt: 719 }
+      ],
+      BSNL: [
+        { label: "₹107 (35d)", amt: 107 },
+        { label: "₹197 (70d)", amt: 197 },
+        { label: "₹397 (150d)", amt: 397 }
+      ]
+    };
+
+    function renderPlans() {
+      const sim = document.getElementById("mob-sim").value;
+      const box = document.getElementById("mob-plans");
+      box.innerHTML = "";
+      (simPlans[sim] || []).forEach(p => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "plan-btn";
+        btn.textContent = p.label;
+        btn.onclick = () => { document.getElementById("mob-amt").value = p.amt; };
+        box.appendChild(btn);
+      });
+    }
+
+    function setLang(lang) {
+      document.querySelectorAll(".lang-btns button").forEach(b => b.classList.remove("active"));
+      document.getElementById("btn-" + lang).classList.add("active");
+      const title = document.getElementById("mob-title");
+      if (lang === "ml") title.textContent = "മൊബൈൽ റീചാർജ് (Mobile Recharge)";
+      else if (lang === "en") title.textContent = "Mobile Recharge";
+      else title.textContent = "मोबाइल रिचार्ज (Mobile Recharge)";
+    }
+
+    function submitOrder(type) {
+      alert(type + " order captured. Connect your payment management server & Galaxy Recharge API endpoint before live payment collection.");
+    }
+
+    renderPlans();
+  </script>
+</body>
+</html>
